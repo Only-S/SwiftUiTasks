@@ -12,25 +12,23 @@ struct TabBar: View {
     var body: some View {
         
         TabView {
-            Tab("Overview", systemImage: SfSymbols.chartbarx.rawValue) {
+            Tab("Controle", systemImage: "list.bullet.clipboard.fill") {
+                CategoriesControl()
+            }
+            
+            Tab("Overview", systemImage: "chart.bar.xaxis") {
 //                NavigationStack {
 //                    Overview()
 //                }
             }
             
-            Tab("Controle", systemImage: SfSymbols.clipboardfill.rawValue) {
-//                NavigationStack {
-//                    CategoriesControl()
-//                }
-            }
             
-            Tab("Perfil", systemImage: SfSymbols.personfill.rawValue) {
+            Tab("Perfil", systemImage: "person.fill") {
 //                NavigationStack {
 //                    Profile()
 //                }
             }
         }
-
     }
 }
 

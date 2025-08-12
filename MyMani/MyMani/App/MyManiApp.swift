@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct MyManiApp: App {
@@ -14,4 +15,8 @@ struct MyManiApp: App {
             TabBar()
         }
     }
+}
+
+#Preview {
+    TabBar()
 }
