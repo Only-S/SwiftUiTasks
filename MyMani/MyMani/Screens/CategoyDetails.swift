@@ -9,8 +9,15 @@ import SwiftUI
 
 struct CategoyDetails: View {
     
-    var category: Category
+    @Environment(\.dismiss) var dismiss
+    @Environment(\.modelContext) var modelContext
     
+    //    modelContext.insert(Entry(name: "Xis maromba", details: "pra ficar mosntruoso", amount: -55, date: Date()))
+    
+    @State var category: Category
+    @State private var isNavigatingToEdit = false
+    
+    //    var entriesList: [Entry] = []
     var entriesList: [Entry] = [
         Entry(name: "Xis maromba", details: "pra ficar mosntruoso", amount: -55, date: Date()),
         Entry(name: "Pizzaria Armagio", details: "", amount: -180, date: Date()),
@@ -18,13 +25,15 @@ struct CategoyDetails: View {
         Entry(name: "Kalzone", details: "", amount: -10.50, date: Date()),
         Entry(name: "Kalzone", details: "", amount: -12.50, date: Date()),
         Entry(name: "Kalzone", details: "", amount: -9.50, date: Date()),
-        Entry(name: "Kalzone", details: "", amount: -20, date: Date()),
+        
     ]
+    
     
     var body: some View {
         VStack (spacing: 22) {
             CatDetailsView(category: category)
-            VStack (spacing: 77) {
+            
+            VStack {
                 if entriesList.isEmpty {
                     EmptyState(message: "Adicione os gastos dessa categoria através do botão abaixo!")
                 } else {
@@ -48,12 +57,41 @@ struct CategoyDetails: View {
                     )
                 }
                 AddThingsButton(addCategory: .constant(false), title: "Adicionar Despesa")
+                    .padding(.top, 77)
+                    .padding(.bottom, 50)
             }
+            Spacer()
         }
         .padding(.horizontal, 16)
         .background(
             Color(.backgroundSecondary)
         )
+        .toolbar(.hidden, for: .tabBar)
+        .navigationBarBackButtonHidden(true)
+        .toolbar {
+            // Botão Voltar
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button(action: { dismiss() }) {
+                    HStack {
+                        Image(systemName: "chevron.left")
+                        Text("Voltar")
+                    }
+                }
+            }
+            
+            // Botão Editar
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button("Editar") {
+                    isNavigatingToEdit = true
+                }
+            }
+        }
+        .navigationTitle(category.name)
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(isPresented: $isNavigatingToEdit) {
+            // O destino da navegação: a sua EditCategoryView
+            EditCategoryView(category: category, isEditing: false)
+        }
     }
 }
 

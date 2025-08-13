@@ -31,7 +31,6 @@ struct AddThingsButton: View {
                 RoundedRectangle(cornerRadius: 12)
                     .foregroundStyle(.green)
             )
-            
         }
     }
 }

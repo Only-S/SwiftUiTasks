@@ -41,7 +41,7 @@ struct MonthChanger: View {
         .padding(8)
         .background(
             RoundedRectangle(cornerRadius: 20)
-                .fill(Color.backgroundSecondary)
+//                .fill(Color.backgroundSecondary)
                 .stroke(.separatorsPrimary, style: StrokeStyle(lineWidth: 1))
         )
     }

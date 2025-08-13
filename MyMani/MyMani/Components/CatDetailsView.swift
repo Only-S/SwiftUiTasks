@@ -37,7 +37,7 @@ struct CatDetailsView: View {
                             .frame(width: (category.startAmount / category.limitAmount) * UIScreen.main.bounds.width, height: 30)
                             .foregroundStyle(category.categoryType.color)
                     }
-                    .frame(width: .infinity)
+//                    .frame(width: .infinity)
                     
                     
                     HStack {

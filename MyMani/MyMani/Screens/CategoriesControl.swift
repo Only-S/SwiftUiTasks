@@ -14,14 +14,20 @@ struct CategoriesControl: View {
     @State var addCategory: Bool = false
     @State var editCategory: Category?
     
-    //    @Query var categoriesList: [Category]
-    //    var categoriesList: [Category] = []
-    var categoriesList: [Category] = [
-        Category(name: "Casa", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .casa),
-        Category(name: "Estudos", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .estudos),
-        Category(name: "Gastronomia", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .gastronomia),
-        Category(name: "Hobbies", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .hobbies)
-    ]
+    @Query var categoriesList: [Category]
+//    var categoriesList: [Category] = [
+//        Category(name: "Casa", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .casa),
+//        Category(name: "Estudos", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .estudos),
+//        Category(name: "Gastronomia", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .gastronomia),
+//        Category(name: "Hobbies", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .hobbies),
+//        Category(name: "Hobbies", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .hobbies),
+//        Category(name: "Hobbies", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .hobbies),
+//        Category(name: "Hobbies", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .hobbies),
+//        Category(name: "Hobbies", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .hobbies),
+//        Category(name: "Hobbies", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .hobbies),
+//        Category(name: "Hobbies", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .hobbies),
+//        Category(name: "Hobbies", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .hobbies),
+//    ]
     
     var body: some View {
         
@@ -42,7 +48,9 @@ struct CategoriesControl: View {
                     
                     List {
                         ForEach(categoriesList) { category in
-                            CategoryView(category: category)
+                            NavigationLink(destination: CategoyDetails(category: category)) {
+                                CategoryView(category: category)
+                            }
                                 .swipeActions(edge: .trailing) {
                                     Button(role: .destructive) {
                                         modelContext.delete(category)
@@ -55,17 +63,22 @@ struct CategoriesControl: View {
                     }
                     .listStyle(.plain)
                     .background(Color.backgroundPrimary)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 16)
-                            .stroke(Color.gray, lineWidth: 1)
+                    .clipShape(
+                        RoundedCornerShape(radius: 12, corners: [.topLeft, .topRight])
                     )
+                    .overlay(
+                        TopSidesBorder(color: .gray, lineWidth: 1, cornerRadius: 12)
+                    )
+
+                    .ignoresSafeArea(edges: .bottom)
                 }
                 .padding(.horizontal)
             }
+            Spacer()
         }
+        .background(.backgroundSecondary)
         .ignoresSafeArea(edges: .top)
-        Spacer()
+        
     }
 }
 

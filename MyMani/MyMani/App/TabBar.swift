@@ -1,5 +1,5 @@
 //
-//  ContentView.swift
+//  TabBar.swift
 //  MyMani
 //
 //  Created by Richard Fagundes Rodrigues on 06/08/25.
@@ -13,20 +13,18 @@ struct TabBar: View {
         
         TabView {
             Tab("Controle", systemImage: "list.bullet.clipboard.fill") {
-                CategoriesControl()
+                NavigationStack {
+                    CategoriesControl()
+                }
             }
             
             Tab("Overview", systemImage: "chart.bar.xaxis") {
-//                NavigationStack {
-//                    Overview()
-//                }
+                // TODO: Implementar layout e lógica da tela de overview de dados.
             }
             
             
             Tab("Perfil", systemImage: "person.fill") {
-//                NavigationStack {
-//                    Profile()
-//                }
+                // TODO: Implementar layout e lógica da tela de perfil.
             }
         }
     }
