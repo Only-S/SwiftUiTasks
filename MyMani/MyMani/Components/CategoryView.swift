@@ -35,7 +35,7 @@ struct CategoryView: View {
                             .foregroundStyle(.gray4)
                         
                         RoundedRectangle(cornerRadius: 12)
-                            .frame(width: (category.startAmount / category.limitAmount) * geometry.size.width, height: 11)
+                            .frame(width: category.progress * geometry.size.width, height: 11)
                             .foregroundStyle(category.categoryType.color)
                     }
                 }
@@ -58,8 +58,6 @@ struct CategoryView: View {
             }
             .padding(.horizontal, 12)
         }
-//        .padding(.horizontal)
-//        .padding(.vertical, 8)
     }
 }
 

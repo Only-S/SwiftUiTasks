@@ -28,16 +28,18 @@ struct CatDetailsView: View {
                     .foregroundStyle(.labelPrimary)
                 
                 VStack (spacing: 8) {
-                    ZStack (alignment: .leading) {
-                        RoundedRectangle(cornerRadius: 32)
-                            .frame(height: 30)
-                            .foregroundStyle(.gray4)
-                        
-                        RoundedRectangle(cornerRadius: 32)
-                            .frame(width: (category.startAmount / category.limitAmount) * UIScreen.main.bounds.width, height: 30)
-                            .foregroundStyle(category.categoryType.color)
+                    
+                    GeometryReader { geometry in
+                        ZStack (alignment: .leading) {
+                            RoundedRectangle(cornerRadius: 32)
+                                .foregroundStyle(.gray4)
+                            
+                            RoundedRectangle(cornerRadius: 12)
+                                .frame(width: category.progress * geometry.size.width, height: 30)
+                                .foregroundStyle(category.categoryType.color)
+                        }
                     }
-//                    .frame(width: .infinity)
+                    .frame(height: 30)
                     
                     
                     HStack {

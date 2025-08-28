@@ -10,7 +10,6 @@ import SwiftUI
 struct HeaderView: View {
     var body: some View {
         VStack {
-            Spacer(minLength: 77)
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Bom dia Richard!")
@@ -28,7 +27,8 @@ struct HeaderView: View {
                     .scaledToFill()
                     .frame(width: 60, height: 60)
             }
-            Spacer(minLength: 33)
+            .padding(.top, 77)
+            .padding(.bottom, 33)
         }
         .padding()
         .frame(height: 174)

@@ -7,17 +7,17 @@
 
 import SwiftUI
 
-struct CategoyDetails: View {
+struct CategoryDetails: View {
     
     @Environment(\.dismiss) var dismiss
     @Environment(\.modelContext) var modelContext
     
-    //    modelContext.insert(Entry(name: "Xis maromba", details: "pra ficar mosntruoso", amount: -55, date: Date()))
-    
-    @State var category: Category
+    @Bindable var category: Category
     @State private var isNavigatingToEdit = false
     
-    //    var entriesList: [Entry] = []
+    
+    // @Query var entriesList: [Entry] = []
+    // Para verificar o emptyState
     var entriesList: [Entry] = [
         Entry(name: "Xis maromba", details: "pra ficar mosntruoso", amount: -55, date: Date()),
         Entry(name: "Pizzaria Armagio", details: "", amount: -180, date: Date()),
@@ -37,25 +37,29 @@ struct CategoyDetails: View {
                 if entriesList.isEmpty {
                     EmptyState(message: "Adicione os gastos dessa categoria através do botão abaixo!")
                 } else {
-                    VStack{
-                        ScrollView {
-                            VStack(spacing: 8) {
-                                ForEach(entriesList) { entry in
-                                    EntriesView(entry: entry)
-                                        .padding(8)
-                                    Divider()
-                                }
+                    
+                    ScrollView {
+                        VStack(spacing: 8) {
+                            ForEach(entriesList) { entry in
+                                EntriesView(entry: entry)
+                                    .padding(8)
+                                Divider()
                             }
-                            .padding()
                         }
+                        
+                        .padding()
                     }
+                    
+                    .foregroundStyle(.primary)
                     
                     .background(
                         RoundedRectangle(cornerRadius: 12)
-                            .fill(Color.white)
+                            .fill(Color(.backgroundPrimary))
                             .stroke(Color.gray, lineWidth: 1)
                     )
+                    
                 }
+                
                 AddThingsButton(addCategory: .constant(false), title: "Adicionar Despesa")
                     .padding(.top, 77)
                     .padding(.bottom, 50)
@@ -69,7 +73,7 @@ struct CategoyDetails: View {
         .toolbar(.hidden, for: .tabBar)
         .navigationBarBackButtonHidden(true)
         .toolbar {
-            // Botão Voltar
+            
             ToolbarItem(placement: .navigationBarLeading) {
                 Button(action: { dismiss() }) {
                     HStack {
@@ -79,22 +83,18 @@ struct CategoyDetails: View {
                 }
             }
             
-            // Botão Editar
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Editar") {
                     isNavigatingToEdit = true
                 }
             }
         }
-        .navigationTitle(category.name)
-        .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(isPresented: $isNavigatingToEdit) {
-            // O destino da navegação: a sua EditCategoryView
-            EditCategoryView(category: category, isEditing: false)
+            EditCategoryView(category: category, isEditing: true)
         }
     }
 }
 
 #Preview {
-    CategoyDetails(category: Category(name: "Hobbies", details: "Teste", startAmount: 400, limitAmount: 1054, categoryType: .hobbies))
+    CategoryDetails(category: Category(name: "Hobbies", details: "Teste", startAmount: 400, limitAmount: 1054, categoryType: .hobbies))
 }

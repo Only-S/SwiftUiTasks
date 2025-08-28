@@ -15,19 +15,6 @@ struct CategoriesControl: View {
     @State var editCategory: Category?
     
     @Query var categoriesList: [Category]
-//    var categoriesList: [Category] = [
-//        Category(name: "Casa", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .casa),
-//        Category(name: "Estudos", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .estudos),
-//        Category(name: "Gastronomia", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .gastronomia),
-//        Category(name: "Hobbies", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .hobbies),
-//        Category(name: "Hobbies", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .hobbies),
-//        Category(name: "Hobbies", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .hobbies),
-//        Category(name: "Hobbies", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .hobbies),
-//        Category(name: "Hobbies", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .hobbies),
-//        Category(name: "Hobbies", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .hobbies),
-//        Category(name: "Hobbies", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .hobbies),
-//        Category(name: "Hobbies", details: "teste", startAmount: 125, limitAmount: 156.98, categoryType: .hobbies),
-//    ]
     
     var body: some View {
         
@@ -48,18 +35,20 @@ struct CategoriesControl: View {
                     
                     List {
                         ForEach(categoriesList) { category in
-                            NavigationLink(destination: CategoyDetails(category: category)) {
+                            NavigationLink(destination: CategoryDetails(category: category)) {
                                 CategoryView(category: category)
                             }
-                                .swipeActions(edge: .trailing) {
-                                    Button(role: .destructive) {
-                                        modelContext.delete(category)
-                                    } label: {
-                                        Label("Delete", systemImage: "trash")
-                                    }
+                            .swipeActions(edge: .trailing) {
+                                Button(role: .destructive) {
+                                    modelContext.delete(category)
+                                    try? modelContext.save()
+                                } label: {
+                                    Label("Delete", systemImage: "trash")
                                 }
-                                .listRowSeparator(.hidden)
+                            }
+                            .listRowSeparator(.hidden)
                         }
+                        .onDelete(perform: deleteCategories)
                     }
                     .listStyle(.plain)
                     .background(Color.backgroundPrimary)
@@ -69,7 +58,6 @@ struct CategoriesControl: View {
                     .overlay(
                         TopSidesBorder(color: .gray, lineWidth: 1, cornerRadius: 12)
                     )
-
                     .ignoresSafeArea(edges: .bottom)
                 }
                 .padding(.horizontal)
@@ -79,6 +67,19 @@ struct CategoriesControl: View {
         .background(.backgroundSecondary)
         .ignoresSafeArea(edges: .top)
         
+        .navigationDestination(isPresented: $addCategory) {
+            EditCategoryView(
+                category: nil,
+                isEditing: false,
+            )
+        }
+    }
+    
+    private func deleteCategories(at offsets: IndexSet) {
+        for index in offsets {
+            modelContext.delete(categoriesList[index])
+        }
+        try? modelContext.save()
     }
 }
 

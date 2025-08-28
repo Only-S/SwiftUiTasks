@@ -13,6 +13,7 @@ struct MyManiApp: App {
     var body: some Scene {
         WindowGroup {
             TabBar()
+                .modelContainer(for: Category.self)
         }
     }
 }

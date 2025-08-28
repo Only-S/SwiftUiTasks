@@ -27,7 +27,7 @@ final class Category: Identifiable {
     }
 }
 
-enum CategoryTypes: String, Codable {
+enum CategoryTypes: String, Codable, CaseIterable {
     
     case hobbies = "Hobbies"
     case gastronomia = "Gastronomia"
@@ -36,6 +36,7 @@ enum CategoryTypes: String, Codable {
     case entretenimento = "Entretenimento"
     case estudos = "Estudos"
     case casa = "Casa"
+    case vazio = "Vazio"
     
     var icons: String {
         switch self {
@@ -53,6 +54,8 @@ enum CategoryTypes: String, Codable {
             return "book.pages.fill"
         case .casa:
             return "house.fill"
+        case .vazio:
+            return "photo"
         }
     }
     
@@ -72,7 +75,16 @@ enum CategoryTypes: String, Codable {
             return .blue
         case .casa:
             return .brown
+        case .vazio:
+            return .gray
         }
     }
     
+}
+
+extension Category {
+    var progress: Double {
+        guard limitAmount > 0 else { return 0 }
+        return min(startAmount / limitAmount, 1)
+    }
 }
